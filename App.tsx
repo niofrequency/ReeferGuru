@@ -5,7 +5,7 @@ import { MessageBubble } from './components/MessageBubble';
 import { InputArea } from './components/InputArea';
 import { Sidebar } from './components/Sidebar';
 import { Message, Attachment, SendingStatus, StoredChat } from './types';
-import { sendMessageToGemini, initializeChat } from './services/geminiService';
+import { sendMessage, initializeChat } from './services/chatService';
 import { AlertCircle, Wrench, BookOpen, Bot, Loader2 } from 'lucide-react';
 
 const STORAGE_KEY = 'reefer_guru_chats_v1';
@@ -260,7 +260,7 @@ const App: React.FC = () => {
       setStatus(SendingStatus.THINKING);
 
       // 3. Call Backend Service
-      const responseText = await sendMessageToGemini(
+      const responseText = await sendMessage(
         text, 
         attachment?.base64, 
         attachment?.mimeType

@@ -3,7 +3,7 @@
 
 ![Reefer Guru Logo](<images/Reefer Guru.png>)
 
-Reefer Guru is a high-performance, expert-level AI diagnostic tool specifically engineered for container technicians servicing **Carrier Transicold** refrigeration units. Built on the Google Gemini 2.5 Flash model, it provides instant access to technical specifications, alarm troubleshooting, and safety protocols extracted from official service manuals.
+Reefer Guru is a high-performance, expert-level AI diagnostic tool specifically engineered for container technicians servicing **Carrier Transicold** refrigeration units. Powered by xAI's Grok models, it provides instant access to technical specifications, alarm troubleshooting, and safety protocols extracted from official service manuals.
 
 ---
 
@@ -75,10 +75,10 @@ Visual examples of Reefer Guru in action:
 
 ## 🛠 Technology Stack
 - **Frontend**: React 19 with TypeScript.
-- **AI Engine**: Google Gemini 2.5 Flash (via `@google/genai`).
-- **Styling**: Tailwind CSS for high-density information display.
+- **AI Engine**: xAI Grok, called from a Vercel serverless function (`api/chat.ts`) through the OpenAI-compatible SDK.
+- **Styling**: Tailwind CSS (built with PostCSS) for high-density information display.
 - **Icons**: Lucide React.
-- **Deployment**: ES6 Module-based structure with Import Maps for optimized loading.
+- **Build & Deployment**: Vite, installable as a PWA (vite-plugin-pwa), hosted on Vercel.
 
 ---
 
@@ -94,7 +94,10 @@ Visual examples of Reefer Guru in action:
 │   ├── optimaline.ts # T-383, T-384 (R-1234yf)
 │   ├── naturaline.ts # R-744 Inspection specs
 │   └── software.ts # DataLINE & Lynx Fleet documentation
-├── services/ # Gemini API integration and retry logic
+├── api/chat.ts # Serverless endpoint: origin check, rate limit, calls Grok
+├── lib/knowledge.ts # Picks which manual excerpts to attach to each question
+├── services/ # Browser-side chat client
+├── public/ # App icons and images served as-is
 ├── constants.ts # System instructions and AI persona configuration
 └── types.ts # Global TypeScript interfaces
 ```
@@ -109,8 +112,21 @@ Technicians must always:
 ---
 ## 🛠 Installation
 1. Clone the repository.
-2. Ensure your environment variable `API_KEY` is configured with a valid Google Gemini API key.
-3. Run `npm install` followed by `npm start`.
+2. Run `npm install`, then `npm run build` (or `npm run dev` for the frontend only; `/api/chat` needs `vercel dev`).
+3. Set these environment variables in Vercel:
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `XAI_API_KEY` | Yes | Your xAI API key. |
+| `XAI_MODEL` | No | Grok model ID (default `grok-4-1-fast-non-reasoning`). Check console.x.ai for current IDs and prices. |
+| `XAI_MAX_TOKENS` | No | Maximum reply length in tokens (default 1500). |
+| `ALLOWED_ORIGINS` | No | Extra comma-separated origins allowed to call `/api/chat`, e.g. a custom domain. The deployment's own domain is always allowed. |
+
+### Cost controls
+- Only the manuals that match the unit in the question are sent to the model; if no unit is named, all excerpts are sent.
+- Only the last 10 messages and the newest photo are sent with each question.
+- `/api/chat` rejects other websites and limits each IP to 20 requests per minute per server instance. For a hard limit, add a rate-limit rule in the Vercel Firewall.
+- Each request logs the model, the manuals attached and the token counts in the Vercel function logs.
 
 ---
 

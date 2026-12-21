@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     
     <title>Reefer Guru</title>
-    <link rel="manifest" href="/manifest.json" />
     <meta name="description" content="The ultimate AI assistant for refrigerated container technicians. Expert knowledge on Carrier Transicold PrimeLINE, EliteLINE, and ThinLINE units." />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230055A4'/%3E%3Cg transform='translate(4,4)' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='2' x2='22' y1='12' y2='12'/%3E%3Cline x1='12' x2='12' y1='2' y2='22'/%3E%3Cpath d='m20 16-4-4 4-4'/%3E%3Cpath d='m4 8 4 4-4 4'/%3E%3Cpath d='m16 4-4 4-4-4'/%3E%3Cpath d='m8 20 4-4 4 4'/%3E%3C/g%3E%3C/svg%3E" />
     <link rel="icon" type="image/png" href="/images/REEFERGURU.PNG" />
@@ -21,77 +20,6 @@
     <meta property="og:description" content="Expert diagnosis for Carrier Transicold units. Alarm codes, manuals, and troubleshooting." />
     <meta property="og:image" content="/images/REEFERGURU-1.JPG" />
     <meta property="og:site_name" content="Reefer Guru" />
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            colors: {
-              'reefer-blue': '#0055A4', // Carrier-ish
-              'reefer-green': '#009746', // Evergreen/Eco
-              'reefer-dark': '#1a202c',
-              'reefer-gray': '#f3f4f6',
-            },
-            fontFamily: {
-              mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', "Liberation Mono", "Courier New", 'monospace'],
-            }
-          }
-        }
-      }
-    </script>
-
-    <style>
-      /* Global Resets & Custom Scrollbars */
-      :root {
-        font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-        line-height: 1.5;
-        font-weight: 400;
-      }
-      
-      /* Custom scrollbar for Webkit */
-      ::-webkit-scrollbar {
-        width: 6px;
-      }
-      ::-webkit-scrollbar-track {
-        background: transparent;
-      }
-      ::-webkit-scrollbar-thumb {
-        background-color: #cbd5e1;
-        border-radius: 20px;
-      }
-      /* Dark mode scrollbar override */
-      .dark ::-webkit-scrollbar-thumb {
-        background-color: #475569;
-      }
-
-      /* Base styles typically found in index.css */
-      body {
-        margin: 0;
-        min-height: 100vh;
-      }
-
-      /* iOS Smooth Scrolling */
-      * {
-        -webkit-overflow-scrolling: touch;
-      }
-    </style>
-
-    <script type="importmap">
-    {
-      "imports": {
-        "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-        "react/": "https://aistudiocdn.com/react@^19.2.0/",
-        "react": "https://aistudiocdn.com/react@^19.2.0",
-        "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
-        "uuid": "https://aistudiocdn.com/uuid@^13.0.0",
-        "react-markdown": "https://aistudiocdn.com/react-markdown@^10.1.0",
-        "clsx": "https://aistudiocdn.com/clsx@^2.1.1",
-        "tailwind-merge": "https://aistudiocdn.com/tailwind-merge@^2.3.0"
-      }
-    }
-    </script>
   </head>
   <body class="bg-gray-50 text-slate-900 fixed inset-0 h-full w-full overflow-hidden selection:bg-reefer-blue selection:text-white dark:bg-gray-900 dark:text-gray-100 transition-colors duration-200">
     <div id="root" class="h-full"></div>
